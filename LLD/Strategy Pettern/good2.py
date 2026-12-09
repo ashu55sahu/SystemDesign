@@ -53,7 +53,6 @@ class CheckoutService:
         self._payment_strategy = payment_strategy
 
     def process_order(self, order_amount: float) -> None:
-        print(f"\nInitiating checkout for ₹{order_amount:.2f}")
         if self._payment_strategy.pay(order_amount):
             print("Order confirmed!")
         else:
