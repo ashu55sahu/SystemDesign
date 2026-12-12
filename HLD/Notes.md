@@ -268,5 +268,75 @@
         A protocol that creates a persistent two-way connection between client and server, allowing both sides to send data at any time.
         Example: WhatsApp, multiplayer games, live collaboration.
 
+21. *Session, JWT Token & OAuth*
+        **Sessions** 
+            Session Authentication stores user state on the server and uses a session ID to identify the user
+            *Steps* :
+                1. User Login
+                2. Server Creates Session
+                3. Server Stores Session Data
+                     sessions = {
+                            "ABC123": {
+                                "user_id": 101,
+                                "name": "Akash"
+                            }
+                        }
+                4. Server Sends Session ID
+                5. Client Sends Session ID with Requests
+                6. Server Looks Up Session
+            **Pros* *:
+                1. Easy to logout
+                2. easy to manage sessions
+            *Cons* : 
+                1. Hard to Scale in distributed servers,session replication needed across servers
+                2. Requires server storage
+                3. Lookup in memory
+                4. Server stores sessions
+        **JWT Authentication (JSON Web Token)**
+            Its a mechanism of storing user data into a JWT token with secret signature, this allows to verify request without storing user data.
+            *Steps*
+                1. User login with username/password
+                2. server creates token with user data + secret key + expiry time 
+                    Signature = Hash(
+                        Payload +
+                        SecretKey
+                    )
+                    ->Header.payload.signature
+                3. server sends to client, Access token(JWT token) and Refresh Token
+                4. client send token with reuquest to server
+                5. server decode and checks the signature
+                6. Allow response.
+            *Pros*
+                1. Stateless
+                2. easy scalability
+                3. Great for APIs
+                4. Good with MicroServices                
+            *Cons*
+                1. hard to revoke token immediately
+                2. Token leakage is darngerous until expiry.
+        **OAuth**
+            OAUth is a **authorization framework** that allows a 3rd Part Application to access limited user data without user credentials.
 
-    
+            Ex : Login with Google,Facebook. Give Consent to View your email, profile.
+            Steps : 
+                1. App->Google->Login->Allow->Google-> Authorization Code ->App->Google->Access Token ->User data
+
+22. *Forward and Reverse Proxy*
+        **Forward Proxy**
+            Proxy is the middleman which commnicated between client and server
+            Client talks to Proxy and Proxy talk with server
+            Server Does not know the client
+            Ex:
+                Browser/OS Configured Proxy.
+                ProxyMesh
+        **Reverse Proxy**
+            Client does not know the serve or server IP.
+            The client never directly reaches the backend servers.
+            Ex: 
+                Nginx (Reverse Proxy + Load Balancer)
+        *Uses*
+            ✅ Hide client IP
+            ✅ Content filtering
+            ✅ Corporate networks
+            ✅ Geo restrictions
+            ✅ Caching
