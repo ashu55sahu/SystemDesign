@@ -241,3 +241,32 @@
     *Dead-Letter-Queue*
         A dedicated separate Queue where a Message automatically moves if failed more than specified Retries.
         - COnsumer(Fails 3x) -> [ Dead Letter Queue ] ──► Alert On-Call Engineer ──► Fix Bug & Replay
+
+20. **client-server communication patterns**
+    *Easy Memory Trick*
+        Polling = "Anything new? Anything new? Anything new?"
+        Push = "I'll tell you when something changes."
+        SSE = "Radio 📻" (server talks)
+        WebSocket = "Phone Call 📞" (both talk)
+        HTTP = "Question → Answer → Done" ✅
+    1. Polling :
+        A communication method where the client repeatedly asks the server for updates at fixed intervals.
+        Ex:
+            Refreshing a webpage
+            Checking order status every 30 seconds
+    2. Long Polling:
+        A variation of polling where the server keeps the request open until new data is available, then responds.
+        Example: Older chat applications before WebSockets became common.
+    3. Push :
+        A communication pattern where the server sends updates to the client whenever new data is available, without the client repeatedly asking.
+        Example: Mobile notifications, live score updates.
+
+    4. Server Sent event : 
+        A technology that allows a server to continuously push data to a client over a single HTTP connection. Communication is one-way (server → client).
+        Example: Live cricket scores, stock price feeds.
+    5.  WebSocket :
+        A protocol that creates a persistent two-way connection between client and server, allowing both sides to send data at any time.
+        Example: WhatsApp, multiplayer games, live collaboration.
+
+
+    
