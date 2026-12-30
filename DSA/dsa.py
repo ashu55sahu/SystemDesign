@@ -322,10 +322,6 @@ def simple_sort(arr: list) -> list:
 
 # print(simple_sort([64, 34, 25, 12, 22]))
 
-# =============================================================================
-# 7. GREEDY
-# =============================================================================
-
 # 21. LEETCODE 12 - INTEGER TO ROMAN
     # Find Largest → Append → Subtract → Repeat
 class Solution:
@@ -341,3 +337,9 @@ class Solution:
                 num -= key
         return result       
 # print(Solution().intToRoman(num = 3749))
+
+# 22. 3Sum
+    #Sort → Use a for loop → Two Pointers → Check Sum → Move Pointers → Skip Duplicates.
+# 23. Squares of a Sorted Array
+    #Pattern: Two Pointers (Opposite Direction)
+    #Compare Squares at Both Ends → Store Larger at End → Move Selected Pointer → Repeat.
